@@ -38,6 +38,14 @@ Public pages for the sample clinic:
 - `/#/p/bright-smiles-dental/notice`
 - `/#/p/bright-smiles-dental/request`
 
+## Test
+
+```bash
+flutter test
+```
+
+The PR checklist is in `TEST_PLAN.md`.
+
 ## Build
 
 ```bash
