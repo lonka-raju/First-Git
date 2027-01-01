@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bright Smiles Dental — demo site</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f6f3ee; color: #1c2426; }
+    header { background: #0f5c6b; color: white; padding: 28px 24px; }
+    main { max-width: 760px; margin: 0 auto; padding: 28px 20px 140px; }
+    a { color: #0f5c6b; }
+    .card { background: white; border: 1px solid #ddd6cc; border-radius: 14px; padding: 18px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0">Bright Smiles Dental</h1>
+    <p style="margin:8px 0 0">Demo clinic website. The consent banner below is the real JavaScript snippet.</p>
+  </header>
+  <main>
+    <div class="card">
+      <p>This page stands in for a clinic, shop, or coaching site. Accept, reject, or choose purposes. Then open the DPDP Compliance dashboard, log in as the sample clinic, and refresh the consent vault.</p>
+      <p>
+        <a id="notice-link" href="/#/p/bright-smiles-dental/notice">Privacy notice</a> ·
+        <a id="request-link" href="/#/p/bright-smiles-dental/request">Ask to delete or correct data</a> ·
+        <a href="/">Back to the app</a>
+      </p>
+    </div>
+  </main>
+  <script>
+    var slug = new URLSearchParams(location.search).get("business") || "bright-smiles-dental";
+    document.getElementById("notice-link").href = "/#/p/" + slug + "/notice";
+    document.getElementById("request-link").href = "/#/p/" + slug + "/request";
+    var s = document.createElement("script");
+    s.src = "/consent.js";
+    s.dataset.business = slug;
+    s.dataset.notice = "2";
+    s.dataset.purposes = "Keep treatment records|Send appointment reminders|Send bills and receipts";
+    s.dataset.lang = "en,hi";
+    s.dataset.noticeUrl = "/#/p/" + slug + "/notice";
+    s.dataset.requestUrl = "/#/p/" + slug + "/request";
+    s.dataset.withdrawUrl = "/#/p/" + slug + "/withdraw";
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>
